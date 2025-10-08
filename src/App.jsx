@@ -1,7 +1,7 @@
 /* eslint-disable */
 
 import "./App.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, Routes, Route } from "react-router-dom";
 
 import Container from "react-bootstrap/Container";
@@ -9,9 +9,24 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 
 import Home from "./pages/Home.jsx";
+import Login from "./pages/Login.jsx";
 
 function App() {
   let navigate = useNavigate();
+  // const axios = require("axios");
+
+  // useEffect(()=>{
+  //   let accessToken =
+
+  //   axios({
+  //     method: 'get',
+  //     url: 'localhost:8000/users/',
+  //     responseType: 'stream'
+  //   })
+  //     .then(function (response) {
+
+  //     });
+  // })
 
   return (
     <>
@@ -54,13 +69,6 @@ function App() {
             >
               마이페이지
             </Nav.Link>
-            <Nav.Link
-              onClick={() => {
-                navigate("/login");
-              }}
-            >
-              로그인
-            </Nav.Link>
           </Nav>
         </Container>
       </Navbar>
@@ -71,7 +79,7 @@ function App() {
         <Route path="/create" element={<Home />}></Route>
         <Route path="/myroom" element={<Home />}></Route>
         <Route path="/mypage" element={<Home />}></Route>
-        <Route path="/login" element={<Home />}></Route>
+        <Route path="/login" element={<Login />}></Route>
       </Routes>
     </>
   );

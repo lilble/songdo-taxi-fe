@@ -1,0 +1,16 @@
+.main-bg {
+  background-image: url(../../public/taxi2.png);
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  background-blend-mode: overlay;
+  height: 180px;
+  padding: 30px 40px;
+}
+
+.main-text {
+  margin-bottom: 15px;
+  color: white;
+  font-weight: 500;
+  font-size: 33px;
+}
