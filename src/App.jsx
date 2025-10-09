@@ -3,6 +3,7 @@
 import "./App.css";
 import { useState, useEffect } from "react";
 import { useNavigate, Routes, Route } from "react-router-dom";
+import axios from "axios";
 
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
@@ -13,20 +14,25 @@ import Login from "./pages/Login.jsx";
 
 function App() {
   let navigate = useNavigate();
-  // const axios = require("axios");
+  let [user, setUser] = useState(null);
 
-  // useEffect(()=>{
-  //   let accessToken =
-
-  //   axios({
-  //     method: 'get',
-  //     url: 'localhost:8000/users/',
-  //     responseType: 'stream'
-  //   })
-  //     .then(function (response) {
-
-  //     });
-  // })
+  useEffect(() => {
+    let access = sessionStorage.getItem("accessToken");
+    axios
+      .get("http://localhost:8000/api/v1/users/", {
+        withCredentials: true,
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${access}`,
+        },
+      })
+      .then((resp) => {
+        setUser(resp.data);
+      })
+      .catch((err) => {
+        console.log("Please log in!", err.response.data);
+      });
+  }, []);
 
   return (
     <>
@@ -74,11 +80,11 @@ function App() {
       </Navbar>
 
       <Routes>
-        <Route path="/" element={<Home />}></Route>
-        <Route path="/search" element={<Home />}></Route>
-        <Route path="/create" element={<Home />}></Route>
-        <Route path="/myroom" element={<Home />}></Route>
-        <Route path="/mypage" element={<Home />}></Route>
+        <Route path="/" element={<Home user={user} />}></Route>
+        <Route path="/search" element={<Home user={user} />}></Route>
+        <Route path="/create" element={<Home user={user} />}></Route>
+        <Route path="/myroom" element={<Home user={user} />}></Route>
+        <Route path="/mypage" element={<Home user={user} />}></Route>
         <Route path="/login" element={<Login />}></Route>
       </Routes>
     </>
