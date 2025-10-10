@@ -11,27 +11,21 @@ import Navbar from "react-bootstrap/Navbar";
 
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
+import Mypage from "./pages/Mypage.jsx";
+
+import { checkuser } from "./utils/user.js";
 
 function App() {
   let navigate = useNavigate();
   let [user, setUser] = useState(null);
 
   useEffect(() => {
-    let access = sessionStorage.getItem("accessToken");
-    axios
-      .get("http://localhost:8000/api/v1/users/", {
-        withCredentials: true,
-        headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${access}`,
-        },
-      })
-      .then((resp) => {
-        setUser(resp.data);
-      })
-      .catch((err) => {
-        console.log("Please log in!", err.response.data);
-      });
+    async function fetchUser() {
+      let userdata = await checkuser();
+      console.log(userdata);
+      setUser(userdata);
+    }
+    fetchUser();
   }, []);
 
   return (
@@ -84,8 +78,8 @@ function App() {
         <Route path="/search" element={<Home user={user} />}></Route>
         <Route path="/create" element={<Home user={user} />}></Route>
         <Route path="/myroom" element={<Home user={user} />}></Route>
-        <Route path="/mypage" element={<Home user={user} />}></Route>
-        <Route path="/login" element={<Login />}></Route>
+        <Route path="/mypage" element={<Mypage user={user} />}></Route>
+        <Route path="/login" element={<Login setUser={setUser} />}></Route>
       </Routes>
     </>
   );

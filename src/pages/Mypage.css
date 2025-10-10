@@ -1,0 +1,47 @@
+.mypage {
+  margin: 20px;
+}
+
+.needlogin {
+  padding: 25px;
+  margin-top: 30px;
+  height: 140px;
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  border-style: solid;
+  border-width: 0.5px;
+  border-radius: 10px;
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.needlogin-text {
+  margin-bottom: 20px;
+}
+
+.mypage-userinfo {
+  padding: 25px;
+  margin-top: 30px;
+  height: 250px;
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  border-style: solid;
+  border-width: 0.5px;
+  border-radius: 10px;
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.mypage-menu {
+  padding: 25px;
+  margin-top: 30px;
+  height: 250px;
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  border-style: solid;
+  border-width: 0.5px;
+  border-radius: 10px;
+  border-color: rgba(0, 0, 0, 0.3);
+}

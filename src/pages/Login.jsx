@@ -1,11 +1,12 @@
-import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 
-function Login() {
+import { checkuser, login } from "../utils/user.js";
+
+function Login(props) {
   let navigate = useNavigate();
 
   let [email, setEmail] = useState("");
@@ -14,23 +15,14 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    await axios
-      .post(
-        "http://localhost:8000/api/v1/users/login",
-        {
-          email: email,
-          password: password,
-        },
-        { withCredentials: true }
-      )
-      .then(function (response) {
-        console.log(response);
-        sessionStorage.setItem("accessToken", response.data.access_token);
-        navigate("/");
-      })
-      .catch(function (error) {
-        console.log(error);
-      });
+    const resp = await login(email, password);
+    if (resp) {
+      const data = await checkuser();
+      props.setUser(data);
+      navigate("/");
+    } else {
+      console.log("login fail");
+    }
   };
 
   return (
