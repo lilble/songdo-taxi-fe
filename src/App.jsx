@@ -12,6 +12,7 @@ import Navbar from "react-bootstrap/Navbar";
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import Mypage from "./pages/Mypage.jsx";
+import CreateRoom from "./pages/CreateRoom.jsx";
 
 import { checkuser } from "./utils/user.js";
 
@@ -76,7 +77,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home user={user} />}></Route>
         <Route path="/search" element={<Home user={user} />}></Route>
-        <Route path="/create" element={<Home user={user} />}></Route>
+        <Route path="/create" element={<CreateRoom />}></Route>
         <Route path="/myroom" element={<Home user={user} />}></Route>
         <Route path="/mypage" element={<Mypage user={user} />}></Route>
         <Route path="/login" element={<Login setUser={setUser} />}></Route>
