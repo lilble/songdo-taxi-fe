@@ -1,12 +1,11 @@
 .roomcard {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   margin: 20px;
-  padding: 15px;
-  background-color: pink;
-  height: 100px;
-  width: 600px;
+  padding: 10px;
+  height: 110px;
+  border: solid;
+  border-color: orange;
   border-radius: 15px;
 }
 
@@ -14,16 +13,34 @@
   display: flex;
   justify-content: space-between;
   font-size: 13px;
+  height: 30px;
+  padding: 0px 10px;
+  border-bottom: dashed;
+  border-color: rgba(0, 0, 0, 0.4);
 }
 
 .roomcard-mid {
   display: flex;
   justify-content: space-evenly;
-  font-size: 20px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  height: 60px;
+}
+
+.roomcard-mid-location {
+  width: 45%;
+  text-align: center;
+}
+
+.roomcard-mid-arrow {
+  width: 10%;
+  text-align: center;
 }
 
 .roomcard-bottom {
-  display: flex;
-  justify-content: center;
+  height: 20px;
+  text-align: center;
   font-size: 13px;
+  color: orange;
 }

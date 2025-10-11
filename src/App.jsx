@@ -15,18 +15,41 @@ import Mypage from "./pages/Mypage.jsx";
 import CreateRoom from "./pages/CreateRoom.jsx";
 
 import { checkuser } from "./utils/user.js";
+import { getLocation, getRooms } from "./utils/room.js";
 
 function App() {
   let navigate = useNavigate();
-  let [user, setUser] = useState(null);
 
+  let [user, setUser] = useState(null);
+  let [locations, setLocations] = useState({
+    송도6: "송도6공구", // 일단 넣어두는 데이터
+  });
+  let [rooms, setRooms] = useState();
+
+  // 데이터 가져오기
   useEffect(() => {
+    // 유저 데이터 가져오기
     async function fetchUser() {
       let userdata = await checkuser();
       console.log(userdata);
       setUser(userdata);
     }
+    // 택시 승강장 위치들 가져오기
+    async function fetchLocation() {
+      let resp = await getLocation();
+      setLocations(resp);
+    }
+
+    async function fetchRooms() {
+      let resp = await getRooms();
+      console.log("ROOMS!!!!!");
+      console.log(resp);
+      setRooms(resp);
+    }
+
     fetchUser();
+    fetchLocation();
+    fetchRooms();
   }, []);
 
   return (
@@ -75,9 +98,15 @@ function App() {
       </Navbar>
 
       <Routes>
-        <Route path="/" element={<Home user={user} />}></Route>
+        <Route
+          path="/"
+          element={<Home user={user} rooms={rooms} locations={locations} />}
+        ></Route>
         <Route path="/search" element={<Home user={user} />}></Route>
-        <Route path="/create" element={<CreateRoom />}></Route>
+        <Route
+          path="/create"
+          element={<CreateRoom locations={locations} />}
+        ></Route>
         <Route path="/myroom" element={<Home user={user} />}></Route>
         <Route path="/mypage" element={<Mypage user={user} />}></Route>
         <Route path="/login" element={<Login setUser={setUser} />}></Route>

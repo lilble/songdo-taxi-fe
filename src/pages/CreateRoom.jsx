@@ -1,6 +1,6 @@
 import "./CreateRoom.css";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import Form from "react-bootstrap/Form";
 import InputGroup from "react-bootstrap/InputGroup";
@@ -8,9 +8,9 @@ import Button from "react-bootstrap/Button";
 import Col from "react-bootstrap/Col";
 import Row from "react-bootstrap/Row";
 
-import { createRoom, getLocation } from "../utils/room";
+import { createRoom } from "../utils/room";
 
-function CreateRoom() {
+function CreateRoom(props) {
   const hourSelect = Array.from({ length: 24 }, (_, i) => String(i));
   const minuteSelect = ["00", "15", "30", "45"];
 
@@ -22,18 +22,6 @@ function CreateRoom() {
   let [fromMinute, setFromMinute] = useState("00");
   let [toHour, setToHour] = useState("0");
   let [toMinute, setToMinute] = useState("00");
-
-  let [locations, setLocations] = useState({
-    송도6: "송도6공구",
-  }); // 일단 넣어두는 데이터
-
-  useEffect(() => {
-    async function fetchLocation() {
-      let resp = await getLocation();
-      setLocations(resp);
-    }
-    fetchLocation();
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,7 +62,7 @@ function CreateRoom() {
               onChange={(e) => setFromLoc(e.target.value)}
             >
               <option>어디서 가나요?</option>
-              {Object.entries(locations).map(([key, val]) => {
+              {Object.entries(props.locations).map(([key, val]) => {
                 return <option value={key}>{val}</option>;
               })}
             </Form.Select>
@@ -87,7 +75,7 @@ function CreateRoom() {
               onChange={(e) => setToLoc(e.target.value)}
             >
               <option>어디서 가나요?</option>
-              {Object.entries(locations).map(([key, val]) => {
+              {Object.entries(props.locations).map(([key, val]) => {
                 return <option value={key}>{val}</option>;
               })}
             </Form.Select>

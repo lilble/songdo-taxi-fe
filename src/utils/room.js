@@ -31,3 +31,13 @@ export async function getLocation() {
     return null;
   }
 }
+
+export async function getRooms() {
+  try {
+    const resp = await axios.get("http://localhost:8000/api/v1/rooms/");
+    return resp.data;
+  } catch (err) {
+    console.log("failed to get rooms: ", err);
+    return null;
+  }
+}

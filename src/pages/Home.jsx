@@ -4,26 +4,10 @@ import { useNavigate } from "react-router-dom";
 import RoomCard from "../components/RoomCard";
 import Button from "react-bootstrap/Button";
 
+import { formatKoreanDateTime } from "../utils/util.js";
+
 function Home(props) {
   let navigate = useNavigate();
-
-  let data = [
-    {
-      title: "여행을 떠나요",
-      from_loc: "청라국제도시역",
-      to_loc: "인천대입구역",
-    },
-    {
-      title: "택시로만 갈래요",
-      from_loc: "송도크리스탈자이",
-      to_loc: "인천대입구역",
-    },
-    {
-      title: "택시 타고 가자",
-      from_loc: "인천대입구역",
-      to_loc: "광명역",
-    },
-  ];
 
   return (
     <>
@@ -50,16 +34,21 @@ function Home(props) {
         )}
       </div>
       <div>
-        {data.map((room, i) => {
-          return (
-            <RoomCard
-              key={i}
-              title={room.title}
-              from={room.from_loc}
-              to={room.to_loc}
-            />
-          );
-        })}
+        {props.rooms ? (
+          props.rooms.map((room, i) => {
+            return (
+              <RoomCard
+                key={room.public_ref}
+                title={room.title}
+                from={props.locations[room.from_loc]}
+                to={props.locations[room.to_loc]}
+                datetime={formatKoreanDateTime(room.time_from)}
+              />
+            );
+          })
+        ) : (
+          <></>
+        )}
       </div>
     </>
   );
