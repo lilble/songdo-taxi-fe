@@ -4,8 +4,6 @@ import { useNavigate } from "react-router-dom";
 import RoomCard from "../components/RoomCard";
 import Button from "react-bootstrap/Button";
 
-import { formatKoreanDateTime } from "../utils/util.js";
-
 function Home(props) {
   let navigate = useNavigate();
 
@@ -39,10 +37,9 @@ function Home(props) {
             return (
               <RoomCard
                 key={room.public_ref}
-                title={room.title}
-                from={props.locations[room.from_loc]}
-                to={props.locations[room.to_loc]}
-                datetime={formatKoreanDateTime(room.time_from)}
+                onRoomCardClick={props.onRoomCardClick}
+                room={room}
+                locations={props.locations}
               />
             );
           })

@@ -1,0 +1,42 @@
+.roommodal {
+  background-color: white;
+  width: 300px;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.roommodal-top {
+  padding-bottom: 10px;
+  border-bottom: dashed;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.roommodal-mid {
+  padding: 20px 0px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  border-bottom: dashed;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.roommodal-bottom {
+  padding: 10px 0px;
+}
+
+.roommodal-mid-text {
+  text-align: center;
+}
+
+.light-text {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.bold-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: orange;
+}

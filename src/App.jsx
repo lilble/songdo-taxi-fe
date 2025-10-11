@@ -14,6 +14,7 @@ import Login from "./pages/Login.jsx";
 import Mypage from "./pages/Mypage.jsx";
 import CreateRoom from "./pages/CreateRoom.jsx";
 import Signup from "./pages/Signup.jsx";
+import RoomModal from "./components/RoomModal.jsx";
 
 import { checkuser } from "./utils/user.js";
 import { getLocation, getRooms } from "./utils/room.js";
@@ -26,6 +27,9 @@ function App() {
     송도6: "송도6공구", // 일단 넣어두는 데이터
   });
   let [rooms, setRooms] = useState();
+
+  let [showRoomModal, setShowRoomModal] = useState(false);
+  let [selectedRoom, setSelectedRoom] = useState();
 
   // 데이터 가져오기
   useEffect(() => {
@@ -98,18 +102,34 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={<Home user={user} rooms={rooms} locations={locations} />}
-        ></Route>
-        <Route path="/search" element={<Home user={user} />}></Route>
-        <Route
-          path="/create"
-          element={<CreateRoom locations={locations} />}
-        ></Route>
-        <Route path="/myroom" element={<Home user={user} />}></Route>
-        <Route path="/mypage" element={<Mypage user={user} />}></Route>
-        <Route path="/login" element={<Login setUser={setUser} />}></Route>
-        <Route path="/signup" element={<Signup />}></Route>
+          element={
+            <Home
+              user={user}
+              rooms={rooms}
+              locations={locations}
+              onRoomCardClick={(room) => {
+                setShowRoomModal(!showRoomModal);
+                setSelectedRoom(room);
+              }}
+            />
+          }
+        />
+        <Route path="/search" element={<Home user={user} />} />
+        <Route path="/create" element={<CreateRoom locations={locations} />} />
+        <Route path="/myroom" element={<Home user={user} />} />
+        <Route path="/mypage" element={<Mypage user={user} />} />
+        <Route path="/login" element={<Login setUser={setUser} />} />
+        <Route path="/signup" element={<Signup />} />
       </Routes>
+
+      {showRoomModal ? (
+        <RoomModal
+          room={selectedRoom}
+          user={user}
+          setShowRoomModal={setShowRoomModal}
+          locations={locations}
+        />
+      ) : null}
     </>
   );
 }
