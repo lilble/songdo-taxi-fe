@@ -13,6 +13,7 @@ import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import Mypage from "./pages/Mypage.jsx";
 import CreateRoom from "./pages/CreateRoom.jsx";
+import Signup from "./pages/Signup.jsx";
 
 import { checkuser } from "./utils/user.js";
 import { getLocation, getRooms } from "./utils/room.js";
@@ -31,7 +32,6 @@ function App() {
     // 유저 데이터 가져오기
     async function fetchUser() {
       let userdata = await checkuser();
-      console.log(userdata);
       setUser(userdata);
     }
     // 택시 승강장 위치들 가져오기
@@ -39,11 +39,9 @@ function App() {
       let resp = await getLocation();
       setLocations(resp);
     }
-
+    // 방들 데이터 가져오기
     async function fetchRooms() {
       let resp = await getRooms();
-      console.log("ROOMS!!!!!");
-      console.log(resp);
       setRooms(resp);
     }
 
@@ -110,6 +108,7 @@ function App() {
         <Route path="/myroom" element={<Home user={user} />}></Route>
         <Route path="/mypage" element={<Mypage user={user} />}></Route>
         <Route path="/login" element={<Login setUser={setUser} />}></Route>
+        <Route path="/signup" element={<Signup />}></Route>
       </Routes>
     </>
   );

@@ -37,6 +37,27 @@ export async function login(email, password) {
   }
 }
 
+export async function signup(email, password, lastName, firstName, nickName) {
+  try {
+    const resp = await axios.post(
+      "http://localhost:8000/api/v1/users/signup",
+      {
+        email: email,
+        password: password,
+        first_name: firstName,
+        last_name: lastName,
+        nick_name: nickName,
+      },
+      { withCredentials: true }
+    );
+    console.log(resp);
+    return resp;
+  } catch (err) {
+    console.log(err);
+    return null;
+  }
+}
+
 export async function logout() {
   sessionStorage.removeItem("accessToken");
   try {

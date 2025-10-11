@@ -51,6 +51,18 @@ function Login(props) {
           로그인
         </Button>
       </Form>
+
+      <div style={{ marginTop: 60 }}>
+        <div style={{ marginBottom: 10 }}>아직 계정이 없나요?</div>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            navigate("/signup");
+          }}
+        >
+          회원가입하기
+        </Button>
+      </div>
     </div>
   );
 }

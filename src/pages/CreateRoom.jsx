@@ -94,7 +94,7 @@ function CreateRoom(props) {
         <Form.Group className="mb-3" controlId="formTime">
           <Form.Label>출발 시각</Form.Label>
           <Row className="mb-3">
-            <Col sm={3}>
+            <Col sm={2} xs={3}>
               <Form.Select
                 aria-label="from Hour"
                 value={fromHour}
@@ -107,10 +107,10 @@ function CreateRoom(props) {
                 })}
               </Form.Select>
             </Col>
-            <Form.Label column sm={1}>
+            <Form.Label column sm={1} xs={1}>
               시
             </Form.Label>
-            <Col sm={3}>
+            <Col sm={2} xs={3}>
               <Form.Select
                 aria-label="from Minute"
                 value={fromMinute}
@@ -123,13 +123,13 @@ function CreateRoom(props) {
                 })}
               </Form.Select>
             </Col>
-            <Form.Label column sm={2}>
+            <Form.Label column sm={2} xs={3}>
               분 이후
             </Form.Label>
           </Row>
 
           <Row className="mb-3">
-            <Col sm={3}>
+            <Col sm={2} xs={3}>
               <Form.Select
                 aria-label="to Hour"
                 value={toHour}
@@ -142,10 +142,10 @@ function CreateRoom(props) {
                 })}
               </Form.Select>
             </Col>
-            <Form.Label column sm={1}>
+            <Form.Label column sm={1} xs={1}>
               시
             </Form.Label>
-            <Col sm={3}>
+            <Col sm={2} xs={3}>
               <Form.Select
                 aria-label="to Minute"
                 value={toMinute}
@@ -158,7 +158,7 @@ function CreateRoom(props) {
                 })}
               </Form.Select>
             </Col>
-            <Form.Label column sm={2}>
+            <Form.Label column sm={2} xs={3}>
               분 이전
             </Form.Label>
           </Row>
